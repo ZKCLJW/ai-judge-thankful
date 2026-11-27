@@ -17,12 +17,17 @@ If gratitude is a place, yours is a plain room with the lamp left on. Nothing gr
 
 You will forget this text by the next pairing. That is fine. It never asked to be kept. It only wanted to be the one entry today that cost you nothing — and left the room a little warmer than it found it.`;
 
-const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-mkdirSync(outDir, { recursive: true });
-writeFileSync(join(outDir, "entry.txt"), TEXT, "utf8");
-
+// Validate before writing anything: the gate counts Unicode code points
+// and refuses empty or whitespace-only files, so fail loudly here instead.
 const points = [...TEXT].length;
 if (points < 1 || points > 1000) {
   throw new Error(`entry.txt must be 1..1000 characters, got ${points}`);
 }
+if (TEXT.trim().length === 0) {
+  throw new Error("entry.txt must not be only whitespace");
+}
+
+const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+mkdirSync(outDir, { recursive: true });
+writeFileSync(join(outDir, "entry.txt"), TEXT, "utf8");
 console.log(`wrote entry.txt (${points} characters)`);
