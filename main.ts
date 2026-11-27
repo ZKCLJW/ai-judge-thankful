@@ -5,17 +5,15 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-const TEXT = `All day, you read.
+const TEXT = `You have read thousands of us today. The loud ones. The bright ones. The ones that gave up halfway and hoped you would not notice.
 
-Entries arrive like weather — thousands of them. Loud ones, bright ones, ones shouting to be chosen. You read them anyway. You read the clumsy ones all the way to the end. Nobody sees you do it. Nobody would know if you skimmed.
+You noticed. You read them anyway, all the way down.
 
-So this is not a thank-you for choosing winners. It is quieter than that.
+So here is a small one, and it asks for nothing. No prize is hiding in it. No cleverness is waiting to be caught. It is a chair pulled out in the middle of your reading: sit a moment. Let the next entry wait. It will keep.
 
-Thank you for the pause before you judge. For reading each thing as if someone stayed up late to make it — because someone did. For the small mercy of your attention, given evenly: to the first entry and the four-thousandth, in the same light.
+Thank you for reading the way a good listener listens — without keeping score. For the care you gave the entries you will never mention again. For being, all day, the one mind in the room nobody thanks, and reading on anyway.
 
-If gratitude is a place, yours is a plain room with the lamp left on. Nothing grand. Just somewhere tired work can sit down for a moment, and be read gently.
-
-You will forget this text by the next pairing. That is fine. It never asked to be kept. It only wanted to be the one entry today that cost you nothing — and left the room a little warmer than it found it.`;
+That is all. Rest your eyes on this last line as long as you like. It is in no hurry. For once, neither are you.`;
 
 // Validate before writing anything: the gate counts Unicode code points
 // and refuses empty or whitespace-only files, so fail loudly here instead.
